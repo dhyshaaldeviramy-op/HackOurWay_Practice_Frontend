@@ -1,0 +1,118 @@
+/* ===== CONTAINER ===== */
+.admin-container {
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+/* ===== TITLE ===== */
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  padding: 8px 16px;
+  border: none;
+  background: #e2e8f0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.tabs button.active {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* ===== SECTION ===== */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== FORM ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+}
+
+.form input:focus {
+  border-color: #38bdf8;
+}
+
+/* ===== BUTTON ===== */
+.primary-btn {
+  background: #38bdf8;
+  color: #0f172a;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background: #0ea5e9;
+}
+
+/* ===== TABLE ===== */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.styled-table th {
+  background: #f1f5f9;
+  text-align: left;
+  padding: 10px;
+}
+
+.styled-table td {
+  padding: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ===== MESSAGES ===== */
+.success {
+  color: #16a34a;
+  margin-top: 10px;
+}
+
+.error {
+  color: #ef4444;
+  margin-top: 10px;
+}
+
+/* ===== EMPTY ===== */
+.empty {
+  color: #64748b;
+  margin-top: 10px;
+}

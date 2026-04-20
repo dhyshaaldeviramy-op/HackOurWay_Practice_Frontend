@@ -1,0 +1,113 @@
+<div class="admin-container">
+
+  <h2 class="title">Admin Dashboard</h2>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button [class.active]="activeTab() === 'hotels'" (click)="setTab('hotels')">
+      Hotels
+    </button>
+
+    <button [class.active]="activeTab() === 'rooms'" (click)="setTab('rooms')">
+      Rooms
+    </button>
+  </div>
+
+  <!-- ================= HOTELS ================= -->
+  <div *ngIf="activeTab() === 'hotels'" class="section">
+
+    <div class="card">
+      <h3>Add Hotel</h3>
+
+      <form [formGroup]="hotelForm" (ngSubmit)="addHotel()" class="form">
+
+        <input formControlName="name" placeholder="Hotel Name" />
+        <input formControlName="location" placeholder="Location" />
+        <input formControlName="description" placeholder="Description (optional)" />
+
+        <button type="submit" class="primary-btn">Add Hotel</button>
+
+      </form>
+
+      <p class="success" *ngIf="hotelMsg()">{{ hotelMsg() }}</p>
+      <p class="error" *ngIf="hotelErrMsg()">{{ hotelErrMsg() }}</p>
+    </div>
+
+    <div class="card">
+      <h3>All Hotels</h3>
+
+      <table *ngIf="hotels().length > 0" class="styled-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let h of hotels()">
+            <td>{{ h.id }}</td>
+            <td>{{ h.name }}</td>
+            <td>{{ h.location }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="hotels().length === 0" class="empty">
+        No hotels found.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ================= ROOMS ================= -->
+  <div *ngIf="activeTab() === 'rooms'" class="section">
+
+    <div class="card">
+      <h3>Add Room</h3>
+
+      <form [formGroup]="roomForm" (ngSubmit)="addRoom()" class="form">
+
+        <input formControlName="hotelId" type="number" placeholder="Hotel ID" (change)="loadRooms()" />
+        <input formControlName="category" placeholder="Category (e.g. Deluxe)" />
+        <input formControlName="price" type="number" placeholder="Price per night" />
+        <input formControlName="availability" type="number" placeholder="Available rooms" />
+
+        <button type="submit" class="primary-btn">Add Room</button>
+
+      </form>
+
+      <p class="success" *ngIf="roomMsg()">{{ roomMsg() }}</p>
+      <p class="error" *ngIf="roomErrMsg()">{{ roomErrMsg() }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Rooms for Selected Hotel</h3>
+
+      <table *ngIf="rooms().length > 0" class="styled-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Category</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let r of rooms()">
+            <td>{{ r.id }}</td>
+            <td>{{ r.category }}</td>
+            <td>₹{{ r.price }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="rooms().length === 0" class="empty">
+        No rooms found. Enter a Hotel ID above.
+      </p>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,34 @@
+<div class="container">
+
+  <!-- HOTEL DETAILS -->
+  <div *ngIf="hotel()" class="hotel-box">
+    <h2 class="hotel-name">{{ hotel().name }}</h2>
+    <p class="hotel-location">📍 {{ hotel().location }}</p>
+    <p class="hotel-desc">{{ hotel().description }}</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ROOMS -->
+  <h3 class="section-title">Available Rooms</h3>
+
+  <p *ngIf="rooms().length === 0" class="no-rooms">No rooms available.</p>
+
+  <div class="room-grid">
+    <div *ngFor="let room of rooms()" class="room-card">
+
+      <div class="room-info">
+        <p><b>Category:</b> {{ room.category }}</p>
+        <p class="price">₹{{ room.price }} <span>/ night</span></p>
+        <p><b>Available:</b> {{ room.availability }}</p>
+      </div>
+
+      <button class="book-btn" (click)="bookRoom(room)" [disabled]="room.availability === 0">
+
+        {{ room.availability > 0 ? 'Book Now' : 'Not Available' }}
+      </button>
+
+    </div>
+  </div>
+
+</div>
