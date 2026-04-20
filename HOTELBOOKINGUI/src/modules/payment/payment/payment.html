@@ -1,0 +1,42 @@
+<div class="payment-container">
+
+  <h2 class="title">Complete Payment</h2>
+
+  <!-- SUMMARY CARD -->
+  <div class="summary">
+    <p><span>Booking ID:</span> {{ payment.bookingId }}</p>
+    <p><span>Total Amount:</span> ₹{{ payment.amount }}</p>
+  </div>
+
+  <!-- FORM -->
+  <form (ngSubmit)="submitPayment()" class="payment-form">
+
+    <div class="form-group">
+      <label>Booking ID</label>
+      <input type="number" [(ngModel)]="payment.bookingId" name="bookingId" required />
+    </div>
+
+    <div class="form-group">
+      <label>Amount (₹)</label>
+      <input type="number" [(ngModel)]="payment.amount" name="amount" required />
+    </div>
+
+    <div class="form-group">
+      <label>Payment Method</label>
+      <select [(ngModel)]="payment.method" name="method">
+        <option value="Online">Online</option>
+        <option value="Card">Card</option>
+        <option value="UPI">UPI</option>
+        <option value="Cash">Cash</option>
+      </select>
+    </div>
+
+    <button type="submit" class="pay-btn" [disabled]="paid">
+      {{ paid ? 'Paid ✅' : 'Pay Now' }}
+    </button>
+
+  </form>
+
+  <p class="message" *ngIf="message">{{ message }}</p>
+
+</div>
