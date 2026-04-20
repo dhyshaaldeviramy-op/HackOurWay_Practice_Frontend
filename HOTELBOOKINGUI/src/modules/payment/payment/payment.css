@@ -1,0 +1,96 @@
+/* ===== CONTAINER ===== */
+.payment-container {
+  max-width: 400px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== TITLE ===== */
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+/* ===== SUMMARY ===== */
+.summary {
+  background: #f1f5f9;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.summary p {
+  margin: 5px 0;
+}
+
+.summary span {
+  font-weight: 600;
+}
+
+/* ===== FORM ===== */
+.payment-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: 15px;
+}
+
+/* Labels */
+.form-group label {
+  font-size: 14px;
+  color: #334155;
+  margin-bottom: 5px;
+  display: block;
+}
+
+/* Inputs */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #38bdf8;
+}
+
+/* ===== BUTTON ===== */
+.pay-btn {
+  margin-top: 10px;
+  padding: 10px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.pay-btn:hover {
+  background: #16a34a;
+}
+
+.pay-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* ===== MESSAGE ===== */
+.message {
+  margin-top: 15px;
+  text-align: center;
+  color: #16a34a;
+  font-weight: 500;
+}

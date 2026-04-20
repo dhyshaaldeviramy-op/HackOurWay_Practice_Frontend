@@ -1,0 +1,29 @@
+<nav class="navbar">
+  <span class="brand" routerLink="/hotels">🏨 Hotel Booking</span>
+
+  <div class="nav-links">
+
+    <!-- USER ONLY -->
+    <ng-container *ngIf="isLoggedIn && !isAdmin">
+      <a routerLink="/hotels">Home</a>
+      <a routerLink="/my-bookings">My Bookings</a>
+    </ng-container>
+
+    <!-- ADMIN ONLY -->
+    <ng-container *ngIf="isLoggedIn && isAdmin">
+      <a routerLink="/admin/dashboard">Admin</a>
+    </ng-container>
+
+    <!-- COMMON -->
+    <ng-container *ngIf="isLoggedIn">
+      <span class="logout" (click)="logout()">Logout</span>
+    </ng-container>
+
+    <!-- NOT LOGGED IN -->
+    <ng-container *ngIf="!isLoggedIn">
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    </ng-container>
+
+  </div>
+</nav>
